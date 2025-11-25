@@ -11,7 +11,7 @@ const DEFAULT_PRODUCTS = [
     category: 'Electronics',
     price: 79.99,
     quantity: 15,
-    image: 'https://picsum.photos/500/400?random=1',
+    image: 'https://picsum.photos/500/400?id=10',
     description: 'High-quality wireless headphones with noise cancellation and 30-hour battery life.',
     specification: 'Bluetooth 5.0\nBattery: 30 hours\nNoise Cancellation: Active\nWeight: 250g',
     rating: 4.5,
@@ -22,7 +22,7 @@ const DEFAULT_PRODUCTS = [
     category: 'Accessories',
     price: 45.99,
     quantity: 3,
-    image: 'https://picsum.photos/500/400?random=2',
+    image: 'https://picsum.photos/500/400?id=20',
     description: 'Durable laptop backpack with multiple compartments and USB charging port.',
     specification: 'Capacity: 30L\nMaterial: Polyester\nLaptop Fit: Up to 17"\nWater Resistant: Yes',
     rating: 4.2,
@@ -33,7 +33,7 @@ const DEFAULT_PRODUCTS = [
     category: 'Accessories',
     price: 12.99,
     quantity: 50,
-    image: 'https://picsum.photos/500/400?random=3',
+    image: 'https://picsum.photos/500/400?id=30',
     description: 'Fast charging and data transfer USB-C cable with reinforced connectors.',
     specification: 'Length: 2 meters\nSupport: 100W charging\nTransfer Speed: 5Gbps\nDurable Design',
     rating: 4.8,
@@ -44,7 +44,7 @@ const DEFAULT_PRODUCTS = [
     category: 'Electronics',
     price: 129.99,
     quantity: 8,
-    image: 'https://picsum.photos/500/400?random=4',
+    image: 'https://picsum.photos/500/400?id=40',
     description: 'RGB mechanical keyboard with custom switches for gaming and typing.',
     specification: 'Switches: Custom Mechanical\nRGB: Per-key\nLayout: Full Size\nBacklighting: RGB',
     rating: 4.7,
@@ -55,7 +55,7 @@ const DEFAULT_PRODUCTS = [
     category: 'Electronics',
     price: 349.99,
     quantity: 2,
-    image: 'https://picsum.photos/500/400?random=5',
+    image: 'https://picsum.photos/500/400?id=50',
     description: '27-inch 4K monitor with HDR support and curved design for immersive viewing.',
     specification: 'Resolution: 4K (3840x2160)\nSize: 27 inches\nRefresh Rate: 60Hz\nPanel: VA',
     rating: 4.6,
@@ -66,7 +66,7 @@ const DEFAULT_PRODUCTS = [
     category: 'Accessories',
     price: 15.99,
     quantity: 25,
-    image: 'https://picsum.photos/500/400?random=6',
+    image: 'https://picsum.photos/500/400?id=60',
     description: 'Adjustable phone stand compatible with all smartphones and tablets.',
     specification: 'Material: Aluminum Alloy\nAdjustable: Yes\nPortable: Yes\nMax Load: 1kg',
     rating: 4.4,
@@ -298,38 +298,33 @@ export default function App() {
         )}
 
         {currentView === 'cart' && (
-          <div>
-            <h2>Shopping Cart</h2>
-            {cartItems.length > 0 ? (
-              <div>
-                <div className="products-container">
-                  {cartItems.map((item) => (
-                    <div key={item.id} className="product-card">
-                      <img
-                        src={item.image}
-                        alt={item.name}
-                        className="product-image"
-                      />
-                      <div className="product-info">
-                        <div className="product-name">{item.name}</div>
-                        <span className="product-category">{item.category}</span>
-                        <div className="product-price">
-                          ${item.price.toFixed(2)}
-                        </div>
-                        <div className="product-quantity">
-                          <span>Qty: {item.quantity}</span>
-                        </div>
-                        <div className="product-subtotal">
-                          Subtotal: ${(item.price * item.quantity).toFixed(2)}
-                        </div>
+          <div className="cart-main">
+            <Cart cartItems={cartItems} onBackToProducts={handleBackToProducts} />
+            {cartItems.length > 0 && (
+              <div className="products-container">
+                {cartItems.map((item) => (
+                  <div key={item.id} className="product-card">
+                    <img
+                      src={item.image}
+                      alt={item.name}
+                      className="product-image"
+                    />
+                    <div className="product-info">
+                      <div className="product-name">{item.name}</div>
+                      <span className="product-category">{item.category}</span>
+                      <div className="product-price">
+                        ${item.price.toFixed(2)}
+                      </div>
+                      <div className="product-quantity">
+                        <span>Qty: {item.quantity}</span>
+                      </div>
+                      <div className="product-subtotal">
+                        Subtotal: ${(item.price * item.quantity).toFixed(2)}
                       </div>
                     </div>
-                  ))}
-                </div>
-                <Cart cartItems={cartItems} />
+                  </div>
+                ))}
               </div>
-            ) : (
-              <div className="empty-message">Your cart is empty</div>
             )}
           </div>
         )}

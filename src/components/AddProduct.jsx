@@ -91,8 +91,12 @@ export default function AddProduct({ onProductAdd, onCancel }) {
   };
 
   return (
-    <div className="add-product-form">
-      <h2>Add New Product</h2>
+    <div className="add-product-container">
+      <div className="add-product-header">
+        <h2>Add New Product</h2>
+        <button className="back-btn" onClick={onCancel}>← Back to Products</button>
+      </div>
+      <div className="add-product-form">
 
       {successMessage && (
         <div className="success-message">{successMessage}</div>
@@ -230,6 +234,7 @@ export default function AddProduct({ onProductAdd, onCancel }) {
           </button>
         </div>
       </form>
+      </div>
     </div>
   );
 }
