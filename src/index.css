@@ -11,27 +11,43 @@ body {
 }
 
 .container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 20px;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
 }
 
 header {
-  background-color: #2c3e50;
-  color: white;
-  padding: 20px;
-  margin-bottom: 30px;
+  background-color: #e5eaee;
+  color: rgb(7, 7, 7);
+  padding: 20px 30px;
+  margin-bottom: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-bottom: 2px solid #2c3e50;
+  min-height: 120px;
 }
 
 header h1 {
   font-size: 28px;
-  margin-bottom: 10px;
+  margin: 0;
+  flex: 1;
+}
+
+.header-icon {
+  font-size: 50px;
+  position: absolute;
+  right: 30px;
+  top: 30px;
 }
 
 nav {
   display: flex;
-  gap: 20px;
-  margin-top: 15px;
+  flex-direction: column;
+  gap: 10px;
+  position: absolute;
+  right: 30px;
+  top: 75px;
 }
 
 nav button, nav a {
@@ -44,37 +60,50 @@ nav button, nav a {
   text-decoration: none;
   font-size: 14px;
   transition: background-color 0.3s;
+  white-space: nowrap;
 }
 
 nav button:hover, nav a:hover {
   background-color: #2980b9;
 }
 
-.main-content {
+.separator {
+  width: 100%;
+  height: 2px;
+  background-color: #2c3e50;
+  margin: 0;
+}
+
+.filter-section {
+  background-color: white;
+  padding: 20px 30px;
+  border-bottom: 2px solid #2c3e50;
   display: flex;
   gap: 30px;
-  margin-bottom: 30px;
+  align-items: center;
 }
 
 .filters {
-  flex: 0 0 250px;
-  background: white;
-  padding: 20px;
-  border-radius: 8px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  height: fit-content;
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+  box-shadow: none;
+  height: auto;
+  flex: 0 0 auto;
 }
 
 .filters h3 {
-  margin-bottom: 15px;
+  margin-bottom: 0;
   font-size: 16px;
   color: #2c3e50;
+  white-space: nowrap;
 }
 
 .filter-group {
   display: flex;
-  flex-direction: column;
-  gap: 8px;
+  flex-direction: row;
+  gap: 20px;
+  align-items: center;
 }
 
 .filter-group label {
@@ -83,12 +112,19 @@ nav button:hover, nav a:hover {
   gap: 8px;
   cursor: pointer;
   font-size: 14px;
+  white-space: nowrap;
 }
 
 .filter-group input[type="checkbox"] {
   cursor: pointer;
   width: 18px;
   height: 18px;
+}
+
+.main-content {
+  display: block;
+  margin-bottom: 30px;
+  padding: 30px;
 }
 
 .products-section {
@@ -100,10 +136,10 @@ nav button:hover, nav a:hover {
   justify-content: space-between;
   align-items: center;
   margin-bottom: 20px;
-  background: white;
-  padding: 20px;
-  border-radius: 8px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+  box-shadow: none;
 }
 
 .section-header h2 {
@@ -568,12 +604,34 @@ nav button:hover, nav a:hover {
 }
 
 @media (max-width: 768px) {
-  .main-content {
+  header {
     flex-direction: column;
+    min-height: auto;
+    padding-bottom: 80px;
   }
 
-  .filters {
-    flex: 1;
+  nav {
+    position: static;
+    flex-direction: row;
+    flex-wrap: wrap;
+    right: auto;
+    top: auto;
+    width: 100%;
+  }
+
+  .header-icon {
+    position: static;
+    margin-top: 10px;
+  }
+
+  .filter-section {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .filter-group {
+    flex-direction: column;
+    width: 100%;
   }
 
   .products-container {
@@ -586,10 +644,6 @@ nav button:hover, nav a:hover {
 
   header h1 {
     font-size: 20px;
-  }
-
-  nav {
-    flex-wrap: wrap;
   }
 
   .form-actions {

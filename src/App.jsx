@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
-import ProductList from './components/ProductList';
 import AddProduct from './components/AddProduct';
 import ProductDetail from './pages/ProductDetail';
 import Cart from './components/Cart';
+import { getUniqueCategories, filterProductsByCategory } from './utils/calculations';
 
 const DEFAULT_PRODUCTS = [
   {
@@ -78,6 +78,7 @@ export default function App() {
   const [cartItems, setCartItems] = useState([]);
   const [currentView, setCurrentView] = useState('products');
   const [selectedProductId, setSelectedProductId] = useState(null);
+  const [selectedCategories, setSelectedCategories] = useState([]);
 
   const handleQuantityChange = (productId, newQuantity) => {
     if (newQuantity < 1) return;
@@ -122,12 +123,24 @@ export default function App() {
     setCurrentView('products');
   };
 
+  const handleCategoryToggle = (category) => {
+    setSelectedCategories((prev) =>
+      prev.includes(category)
+        ? prev.filter((c) => c !== category)
+        : [...prev, category]
+    );
+  };
+
   const selectedProduct = products.find((p) => p.id === selectedProductId);
+  const categories = getUniqueCategories(products);
+  const filteredProducts = filterProductsByCategory(products, selectedCategories);
+  const displayProducts = currentView === 'products' ? filteredProducts : [];
 
   return (
     <div>
       <header>
-        <h1>🛍️ Product Management App</h1>
+        <h1>Product Management App</h1>
+        <div className="header-icon">🛍️</div>
         <nav>
           <button
             onClick={() => setCurrentView('products')}
@@ -155,16 +168,105 @@ export default function App() {
           </button>
         </nav>
       </header>
+      <div className="separator"></div>
+
+      {currentView === 'products' && (
+        <>
+          <div className="filter-section">
+            <div className="filters">
+              <h3>Filter by Category</h3>
+            </div>
+            <div className="filter-group">
+              {categories.map((category) => (
+                <label key={category}>
+                  <input
+                    type="checkbox"
+                    checked={selectedCategories.includes(category)}
+                    onChange={() => handleCategoryToggle(category)}
+                  />
+                  {category}
+                </label>
+              ))}
+            </div>
+          </div>
+          <div className="separator"></div>
+        </>
+      )}
 
       <div className="container">
         {currentView === 'products' && (
           <div className="main-content">
-            <ProductList
-              products={products}
-              onQuantityChange={handleQuantityChange}
-              onAddToCart={handleAddToCart}
-              onViewDetails={handleViewDetails}
-            />
+            {displayProducts.length === 0 && selectedCategories.length > 0 ? (
+              <div className="empty-message">
+                No products found in selected categories.
+              </div>
+            ) : (
+              <div className="products-container">
+                {displayProducts.map((product) => (
+                  <div key={product.id} className="product-card">
+                    <img
+                      src={product.image}
+                      alt={product.name}
+                      className="product-image"
+                    />
+                    <div className="product-info">
+                      <div className="product-name">{product.name}</div>
+                      <span className="product-category">{product.category}</span>
+                      <div className="product-price">
+                        ${product.price.toFixed(2)}
+                      </div>
+                      <div className="product-quantity">
+                        <span>Quantity:</span>
+                        <div className="quantity-controls">
+                          <button
+                            onClick={() =>
+                              handleQuantityChange(product.id, product.quantity - 1)
+                            }
+                            disabled={product.quantity <= 1}
+                          >
+                            −
+                          </button>
+                          <div className="quantity-display">
+                            {product.quantity}
+                          </div>
+                          <button
+                            onClick={() =>
+                              handleQuantityChange(product.id, product.quantity + 1)
+                            }
+                          >
+                            +
+                          </button>
+                        </div>
+                      </div>
+                      <div className="stock-status">
+                        {product.quantity < 5 ? (
+                          <span className="stock-low">⚠ Low Stock!</span>
+                        ) : (
+                          <span className="stock-good">✓ In Stock</span>
+                        )}
+                      </div>
+                      <div className="product-subtotal">
+                        Subtotal: ${(product.price * product.quantity).toFixed(2)}
+                      </div>
+                      <div className="product-actions">
+                        <button
+                          className="view-details-btn"
+                          onClick={() => handleViewDetails(product.id)}
+                        >
+                          View Details
+                        </button>
+                        <button
+                          className="add-to-cart-btn"
+                          onClick={() => handleAddToCart(product)}
+                        >
+                          Add to Cart
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
         )}
 
@@ -207,8 +309,7 @@ export default function App() {
                           <span>Qty: {item.quantity}</span>
                         </div>
                         <div className="product-subtotal">
-                          Subtotal: $
-                          {(item.price * item.quantity).toFixed(2)}
+                          Subtotal: ${(item.price * item.quantity).toFixed(2)}
                         </div>
                       </div>
                     </div>
