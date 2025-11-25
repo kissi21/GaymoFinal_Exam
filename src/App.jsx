@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import AddProduct from './components/AddProduct';
 import ProductDetail from './pages/ProductDetail';
 import Cart from './components/Cart';
-import { getUniqueCategories, filterProductsByCategory } from './utils/calculations';
+import { getUniqueCategories, filterProductsByCategory, calculateTotal } from './utils/calculations';
 
 const DEFAULT_PRODUCTS = [
   {
@@ -136,62 +136,73 @@ export default function App() {
   const filteredProducts = filterProductsByCategory(products, selectedCategories);
   const displayProducts = currentView === 'products' ? filteredProducts : [];
 
+  const totalProducts = products.length;
+  const inventoryValue = calculateTotal(products);
+  const cartTotal = calculateTotal(cartItems);
+
   return (
     <div>
       <header>
-        <h1>Product Management App</h1>
-        <div className="header-icon">🛍️</div>
-        <nav>
-          <button
-            onClick={() => setCurrentView('products')}
-            style={{
-              backgroundColor: currentView === 'products' ? '#2980b9' : '#3498db',
-            }}
-          >
-            Products
-          </button>
-          <button
-            onClick={() => setCurrentView('add')}
-            style={{
-              backgroundColor: currentView === 'add' ? '#229954' : '#27ae60',
-            }}
-          >
-            Add Product
-          </button>
-          <button
-            onClick={() => setCurrentView('cart')}
-            style={{
-              backgroundColor: currentView === 'cart' ? '#d68910' : '#e67e22',
-            }}
-          >
-            🛒 Cart ({cartItems.length})
-          </button>
-        </nav>
-      </header>
-      <div className="separator"></div>
-
-      {currentView === 'products' && (
-        <>
-          <div className="filter-section">
-            <div className="filters">
-              <h3>Filter by Category</h3>
-            </div>
-            <div className="filter-group">
-              {categories.map((category) => (
-                <label key={category}>
-                  <input
-                    type="checkbox"
-                    checked={selectedCategories.includes(category)}
-                    onChange={() => handleCategoryToggle(category)}
-                  />
-                  {category}
-                </label>
-              ))}
-            </div>
+        <div className="header-top">
+          <h1>Product Management</h1>
+          <div className="header-controls">
+            <button 
+              className="add-product-btn-header"
+              onClick={() => setCurrentView('add')}
+            >
+              + Add Product
+            </button>
+            <button 
+              className="cart-icon-btn"
+              onClick={() => setCurrentView('cart')}
+              title="Shopping Cart"
+            >
+              🛒
+            </button>
           </div>
-          <div className="separator"></div>
-        </>
-      )}
+        </div>
+        <div className="header-stats">
+          <div className="stat-item">
+            <span className="stat-label">Total Products</span>
+            <span className="stat-value">{totalProducts}</span>
+          </div>
+          <div className="stat-item">
+            <span className="stat-label">Inventory Value</span>
+            <span className="stat-value">${inventoryValue.toFixed(2)}</span>
+          </div>
+          <div className="stat-item">
+            <span className="stat-label">Cart Total</span>
+            <span className="stat-value">${cartTotal.toFixed(2)}</span>
+          </div>
+        </div>
+        <div className="header-bottom">
+          <div></div>
+          <div>
+            <label style={{ marginRight: '10px', fontSize: '13px', color: '#666' }}>
+              Category:
+            </label>
+            <select 
+              className="category-dropdown"
+              value={selectedCategories.length === 0 ? 'All' : selectedCategories[0]}
+              onChange={(e) => {
+                if (e.target.value === 'All') {
+                  setSelectedCategories([]);
+                } else {
+                  setSelectedCategories([e.target.value]);
+                }
+              }}
+              style={{ display: currentView === 'products' ? 'inline-block' : 'none' }}
+            >
+              <option value="All">All</option>
+              {categories.map((cat) => (
+                <option key={cat} value={cat}>
+                  {cat}
+                </option>
+              ))}
+            </select>
+          </div>
+        </div>
+      </header>
 
       <div className="container">
         {currentView === 'products' && (
