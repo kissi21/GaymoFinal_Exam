@@ -1,7 +1,7 @@
-# Product Management App
+# Final_Exam - Product Management App
 
 ## Overview
-A fully functional React-based Product Management App built with Vite that helps users manage products, view details, add new items, and track cart totals.
+A fully functional React-based Product Management App built with Vite that helps users manage products, view details, add new items, and track cart totals. This is the final exam project submission.
 
 ## Current State
 ✅ Complete implementation with all project requirements met
