@@ -92,7 +92,7 @@ export default function AddProduct({ onProductAdd, onCancel }) {
 
   return (
     <div className="add-product-container">
-      <button className="back-btn-top" onClick={onCancel}>&lt; Back to Products</button>
+      <button className="back-btn-top" onClick={onCancel}>← Back to Products</button>
       <h2 className="form-title">Add New Product</h2>
       <div className="add-product-form">
 

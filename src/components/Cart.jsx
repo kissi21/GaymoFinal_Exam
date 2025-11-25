@@ -7,7 +7,7 @@ export default function Cart({ cartItems, onBackToProducts }) {
 
   return (
     <div className="cart-container">
-      <button className="back-btn-top" onClick={onBackToProducts}>&lt; Back to Products</button>
+      <button className="back-btn-top" onClick={onBackToProducts}>← Back to Products</button>
       <div className="cart-header">
         <h3>Cart Summary</h3>
       </div>
