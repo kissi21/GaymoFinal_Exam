@@ -149,6 +149,7 @@ export default function App() {
   const displayProducts = currentView === 'products' ? filteredProducts : [];
 
   const totalProducts = products.length;
+  const displayTotalProducts = selectedCategories.length > 0 ? filteredProducts.length : totalProducts;
   const inventoryValue = calculateTotal(products);
   const cartTotal = calculateTotal(cartItems);
 
@@ -183,7 +184,7 @@ export default function App() {
         <div className="header-stats">
           <div className="stat-item">
             <span className="stat-label">Total Products</span>
-            <span className="stat-value">{totalProducts}</span>
+            <span className="stat-value">{displayTotalProducts}</span>
           </div>
           <div className="stat-item">
             <span className="stat-label">Inventory Value</span>
