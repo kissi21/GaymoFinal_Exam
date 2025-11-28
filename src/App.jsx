@@ -3,6 +3,7 @@ import AddProduct from './components/AddProduct';
 import ProductDetail from './pages/ProductDetail';
 import Cart from './components/Cart';
 import Notification from './components/Notification';
+import Badge from './components/Badge';
 import { getUniqueCategories, filterProductsByCategory, calculateTotal } from './utils/calculations';
 
 const DEFAULT_PRODUCTS = [
@@ -162,15 +163,19 @@ export default function App() {
             <button 
               className="add-product-btn-header"
               onClick={() => setCurrentView('add')}
+              style={{ position: 'relative' }}
             >
               + Add Product
+              <Badge count={totalProducts} />
             </button>
             <button 
               className="cart-icon-btn"
               onClick={() => setCurrentView('cart')}
               title="Shopping Cart"
+              style={{ position: 'relative' }}
             >
               🛒
+              <Badge count={cartItems.length} />
             </button>
           </div>
         </div>
