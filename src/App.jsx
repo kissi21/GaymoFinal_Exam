@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import AddProduct from './components/AddProduct';
 import ProductDetail from './pages/ProductDetail';
 import Cart from './components/Cart';
+import Notification from './components/Notification';
 import { getUniqueCategories, filterProductsByCategory, calculateTotal } from './utils/calculations';
 
 const DEFAULT_PRODUCTS = [
@@ -79,6 +80,8 @@ export default function App() {
   const [currentView, setCurrentView] = useState('products');
   const [selectedProductId, setSelectedProductId] = useState(null);
   const [selectedCategories, setSelectedCategories] = useState([]);
+  const [notification, setNotification] = useState('');
+  const [showNotification, setShowNotification] = useState(false);
 
   const handleQuantityChange = (productId, newQuantity) => {
     if (newQuantity < 1) return;
@@ -94,14 +97,19 @@ export default function App() {
   const handleAddToCart = (product) => {
     setCartItems((prev) => {
       const existingItem = prev.find((item) => item.id === product.id);
+      let newCartItems;
       if (existingItem) {
-        return prev.map((item) =>
+        newCartItems = prev.map((item) =>
           item.id === product.id
             ? { ...item, quantity: item.quantity + product.quantity }
             : item
         );
+      } else {
+        newCartItems = [...prev, { ...product }];
       }
-      return [...prev, { ...product }];
+      setNotification(`Added to cart! 🛒 Items in cart: ${newCartItems.length}`);
+      setShowNotification(true);
+      return newCartItems;
     });
   };
 
@@ -142,6 +150,11 @@ export default function App() {
 
   return (
     <div>
+      <Notification 
+        message={notification} 
+        isVisible={showNotification} 
+        onClose={() => setShowNotification(false)}
+      />
       <header>
         <div className="header-top">
           <h1>Product Management</h1>
