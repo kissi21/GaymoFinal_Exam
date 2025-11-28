@@ -1,4 +1,5 @@
 import React from 'react';
+import Badge from './Badge';
 import { calculateTotal } from '../utils/calculations';
 
 export default function Cart({ cartItems, onBackToProducts }) {
@@ -8,8 +9,8 @@ export default function Cart({ cartItems, onBackToProducts }) {
   return (
     <div className="cart-container">
       <button className="back-btn-top" onClick={onBackToProducts}>← Back to Products</button>
-      <div className="cart-header">
-        <h3>Cart Summary</h3>
+      <div className="cart-header" style={{ position: 'relative' }}>
+        <h3>Cart Summary <Badge count={itemCount} /></h3>
       </div>
       <div className="cart-summary">
       <div className="summary-row">

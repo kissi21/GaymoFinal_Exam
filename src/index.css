@@ -847,3 +847,21 @@ nav button:hover, nav a:hover {
   font-weight: bold;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
 }
+
+/* Cart Header Badge */
+.cart-header {
+  position: relative;
+}
+
+.cart-header h3 {
+  position: relative;
+  display: inline-block;
+}
+
+.cart-header .badge {
+  position: relative;
+  top: -2px;
+  right: auto;
+  margin-left: 8px;
+  display: inline-flex;
+}
