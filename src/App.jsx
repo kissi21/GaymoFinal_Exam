@@ -116,6 +116,9 @@ export default function App() {
 
   const handleAddProduct = (newProduct) => {
     setProducts((prev) => [...prev, newProduct]);
+    setNotification(`Product added successfully! ✓`);
+    setShowNotification(true);
+    setCurrentView('products');
   };
 
   const handleViewDetails = (productId) => {
@@ -163,10 +166,8 @@ export default function App() {
             <button 
               className="add-product-btn-header"
               onClick={() => setCurrentView('add')}
-              style={{ position: 'relative' }}
             >
               + Add Product
-              <Badge count={totalProducts} />
             </button>
             <button 
               className="cart-icon-btn"
